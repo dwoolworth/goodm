@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.2] - 2026-12-13
+
+### Added
+- `ConnectWithOptions(ctx, *options.ClientOptions, dbName)`: `Connect` with caller-built client options, for driver settings a connection string cannot carry or that are derived from the parsed URI. It stores the database globally like `Connect`, which now delegates to it unchanged (MSA-494).
+
 ## [0.6.1] - 2026-09-25
 
 ### Fixed
