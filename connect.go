@@ -17,7 +17,12 @@ var (
 // Connect establishes a connection to MongoDB and returns the database handle.
 // It also stores the database reference globally for use by Enforce and the CLI.
 func Connect(ctx context.Context, uri string, dbName string) (*mongo.Database, error) {
-	clientOpts := options.Client().ApplyURI(uri)
+	return ConnectWithOptions(ctx, options.Client().ApplyURI(uri), dbName)
+}
+
+// ConnectWithOptions is Connect with caller-built client options, for settings a URI cannot
+// carry or that the caller derives from the parsed URI. It stores the database globally like Connect.
+func ConnectWithOptions(ctx context.Context, clientOpts *options.ClientOptions, dbName string) (*mongo.Database, error) {
 	client, err := mongo.Connect(clientOpts)
 	if err != nil {
 		return nil, fmt.Errorf("goodm: failed to connect: %w", err)
